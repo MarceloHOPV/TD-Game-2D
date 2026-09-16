@@ -465,7 +465,7 @@ MonoBehaviour:
   velocidadeRotacao: 300
   taxaDeTiro: 5
   toleranciaMira: 2
-  turretName: Turret
+  turretName: Machine Gun Turret
   cost: 25
 --- !u!1 &2838849658625002663
 GameObject:

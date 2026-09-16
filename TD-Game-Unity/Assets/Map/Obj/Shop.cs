@@ -26,6 +26,7 @@ public class Shop : MonoBehaviour
     private Player player;
     private GameObject torreSendoColocada;
     private CircleCollider2D bodyCollider;
+    private AreaDeSelecao areaDeSelecao;
     private GameObject[] overlaysInvalidos;
     private bool isValidPlacement;
 
@@ -111,7 +112,10 @@ public class Shop : MonoBehaviour
 
         torreSendoColocada = Instantiate(opcao.prefab);
         torreSendoColocada.GetComponent<Turret>().enabled = false;
-        torreSendoColocada.GetComponentInChildren<AreaDeSelecao>().enabled = false;
+
+        areaDeSelecao = torreSendoColocada.GetComponentInChildren<AreaDeSelecao>();
+        areaDeSelecao.enabled = false;
+        areaDeSelecao.SetRangeIndicatorVisible(true);
 
         bodyCollider = torreSendoColocada.transform.Find("Body").GetComponent<CircleCollider2D>();
         bodyCollider.enabled = false;
@@ -145,7 +149,8 @@ public class Shop : MonoBehaviour
     private void ConfirmarColocacao()
     {
         torreSendoColocada.GetComponent<Turret>().enabled = true;
-        torreSendoColocada.GetComponentInChildren<AreaDeSelecao>().enabled = true;
+        areaDeSelecao.enabled = true;
+        areaDeSelecao.SetRangeIndicatorVisible(false);
         bodyCollider.enabled = true;
 
         foreach (GameObject overlay in overlaysInvalidos)

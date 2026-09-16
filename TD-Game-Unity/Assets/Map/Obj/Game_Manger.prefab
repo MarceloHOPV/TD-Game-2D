@@ -49,6 +49,7 @@ MonoBehaviour:
   pontosDeSpawn:
   - {fileID: 0}
   tempoEntreOndas: 40
+  tempoInicial: 60
 --- !u!114 &-8373805800957579801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,6 +63,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   timeCounterText: {fileID: 0}
+  moneyText: {fileID: 0}
   endScreen: {fileID: 0}
   endScreenText: {fileID: 0}
   botaoSkip: {fileID: 0}
@@ -77,5 +79,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e82fc21c6488734da120aad1fc9ff7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shop
-  torresDisponiveis: []
+  torresDisponiveis:
+  - tipo: 0
+    prefab: {fileID: 2477811740161131009, guid: e5dc9e73c03770c42904de2ce9c12dd3, type: 3}
+  - tipo: 1
+    prefab: {fileID: 2477811740161131009, guid: e53d6783c77c9d544a2383a294eed3e8, type: 3}
+  - tipo: 2
+    prefab: {fileID: 2477811740161131009, guid: 8264a938bb5077141bddad70e850e455, type: 3}
   painelBotoes: {fileID: 0}
+  invalidPlacementLayer:
+    serializedVersion: 2
+    m_Bits: 1088

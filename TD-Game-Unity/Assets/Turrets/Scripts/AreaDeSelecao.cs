@@ -66,14 +66,18 @@ public class AreaDeSelecao : MonoBehaviour
     private void Deselect()
     {
         isSelected = false;
+        selectionBorder.SetActive(false);
+        rangeIndicator.SetActive(false);
 
         if (currentlySelected == this)
         {
             currentlySelected = null;
+            selectedTurretPanel.Hide();
         }
+    }
 
-        selectionBorder.SetActive(false);
-        rangeIndicator.SetActive(false);
-        selectedTurretPanel.Hide();
+    public void SetRangeIndicatorVisible(bool visible)
+    {
+        rangeIndicator.SetActive(visible);
     }
 }

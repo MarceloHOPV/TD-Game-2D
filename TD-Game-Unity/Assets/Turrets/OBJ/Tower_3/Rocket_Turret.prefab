@@ -151,7 +151,7 @@ MonoBehaviour:
   velocidadeRotacao: 300
   taxaDeTiro: 0.5
   toleranciaMira: 2
-  turretName: Turret
+  turretName: Rocket Turret
   cost: 50
 --- !u!1 &2838849658625002663
 GameObject:
