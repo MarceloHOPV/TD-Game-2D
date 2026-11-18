@@ -7,34 +7,30 @@ public class Enemy_01 : Entity
         Andar
     }
 
-    [SerializeField] private Transform pathContainer;
     [SerializeField] private float recompensa = 5f;
+    [SerializeField] private float distanciaParaAtingirObjetivo = 0.3f;
+    [SerializeField] private float desvioMaximo = 20f;
+    [SerializeField] private float raioConvergencia = 2f;
+    [SerializeField] private float velocidadeDeGiro = 240f;
 
-    private Transform[] waypoints;
     private Entity objetivo;
     private Player jogador;
     private EstadoInimigo estadoAtual = EstadoInimigo.Andar;
-    private int waypointAtual = 0;
+    private float desvioAleatorio;
+    private Vector2 direcaoAtual;
 
-    void Start()
+    protected override void Awake()
     {
-        if (pathContainer != null)
-        {
-            DefinirCaminho(pathContainer, objetivo, jogador);
-        }
+        base.Awake();
+        desvioAleatorio = Random.Range(-desvioMaximo, desvioMaximo);
     }
 
-    public void DefinirCaminho(Transform container, Entity objetivoAtual, Player jogadorAtual)
+    public void DefinirCaminho(Entity objetivoAtual, Player jogadorAtual)
     {
-        pathContainer = container;
         objetivo = objetivoAtual;
         jogador = jogadorAtual;
-        waypoints = new Transform[pathContainer.childCount];
-        for (int i = 0; i < pathContainer.childCount; i++)
-        {
-            waypoints[i] = pathContainer.GetChild(i);
-        }
     }
+
 
     public override void TomarDano(float dano)
     {
@@ -58,21 +54,23 @@ public class Enemy_01 : Entity
 
     private void Andar()
     {
-        if (waypointAtual >= waypoints.Length)
-            return;
+        Vector2 direcaoBase = FlowField.Instance.GetDirecao(transform.position);
+        float distanciaAoObjetivo = Vector2.Distance(transform.position, objetivo.transform.position);
+        float fatorConvergencia = Mathf.Clamp01(distanciaAoObjetivo / raioConvergencia);
+        Vector2 direcaoAlvo = Quaternion.Euler(0f, 0f, desvioAleatorio * fatorConvergencia) * direcaoBase;
 
-        Transform destino = waypoints[waypointAtual];
-        transform.position = Vector3.MoveTowards(transform.position, destino.position, velocidade * Time.deltaTime);
-
-        if (transform.position == destino.position)
+        if (direcaoAtual == Vector2.zero)
         {
-            waypointAtual++;
+            direcaoAtual = direcaoAlvo;
+        }
 
-            if (waypointAtual >= waypoints.Length)
-            {
-                objetivo.TomarDano(dano);
-                Morrer();
-            }
+        direcaoAtual = Vector3.RotateTowards(direcaoAtual, direcaoAlvo, velocidadeDeGiro * Mathf.Deg2Rad * Time.deltaTime, 0f);
+        transform.position += (Vector3)(direcaoAtual.normalized * velocidade * Time.deltaTime);
+
+        if (distanciaAoObjetivo <= distanciaParaAtingirObjetivo)
+        {
+            objetivo.TomarDano(dano);
+            Morrer();
         }
     }
 }

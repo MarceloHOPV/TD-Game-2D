@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class Spawn : MonoBehaviour
 {
-    [SerializeField] private Transform[] pontosDeSpawn;
     [SerializeField] private float tempoEntreOndas = 10f;
     [SerializeField] private float tempoInicial = 60f;
 
@@ -13,7 +12,7 @@ public class Spawn : MonoBehaviour
     public event System.Action<float> OnIntervaloEntreOndasIniciado;
     public event System.Action OnVitoria;
 
-    private Transform pathContainer;
+    private Transform[] pontosDeSpawn;
     private Entity objetivo;
     private Player jogador;
     private FaseSO faseAtual;
@@ -28,7 +27,13 @@ public class Spawn : MonoBehaviour
 
     IEnumerator Start()
     {
-        pathContainer = GameObject.Find("Enemy_Path").transform;
+        Transform containerDeSpawns = GameObject.Find("Spawns").transform;
+        pontosDeSpawn = new Transform[containerDeSpawns.childCount];
+        for (int i = 0; i < containerDeSpawns.childCount; i++)
+        {
+            pontosDeSpawn[i] = containerDeSpawns.GetChild(i);
+        }
+
         objetivo = GameObject.Find("Objective").GetComponent<Entity>();
         jogador = GameObject.Find("Player").GetComponent<Player>();
 
@@ -81,7 +86,7 @@ public class Spawn : MonoBehaviour
                 {
                     Transform pontoSorteado = pontosDeSpawn[Random.Range(0, pontosDeSpawn.Length)];
                     GameObject mobInstanciado = Instantiate(mob.prefab, pontoSorteado.position, Quaternion.identity);
-                    mobInstanciado.GetComponent<Enemy_01>().DefinirCaminho(pathContainer, objetivo, jogador);
+                    mobInstanciado.GetComponent<Enemy_01>().DefinirCaminho(objetivo, jogador);
                     mobsDaOndaAtual.Add(mobInstanciado);
                     yield return new WaitForSeconds(intervalo);
                 }

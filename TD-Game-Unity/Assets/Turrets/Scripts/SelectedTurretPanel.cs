@@ -38,7 +38,14 @@ public class SelectedTurretPanel : MonoBehaviour
         Player player = GameObject.Find("Player").GetComponent<Player>();
         player.AddMoney(selectedTurret.GetCost() * sellRefundPercentage);
 
+        Collider2D corpoCollider = selectedTurret.transform.Find("Body").GetComponent<Collider2D>();
+        if (corpoCollider != null)
+        {
+            corpoCollider.enabled = false;
+        }
+
         Destroy(selectedTurret.gameObject);
+        FlowField.Instance.Recalcular();
         Hide();
     }
 }

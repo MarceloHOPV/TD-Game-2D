@@ -159,6 +159,7 @@ public class Shop : MonoBehaviour
         }
 
         torreSendoColocada = null;
+        FlowField.Instance.Recalcular();
     }
 
     private void CancelarColocacao()

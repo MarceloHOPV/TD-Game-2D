@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: Fase_01
   m_EditorClassIdentifier: Assembly-CSharp::FaseSO
   numeroFase: 1
-  dificuldadeEscolhida: 0
-  intervaloBaseSpawn: 4
+  dificuldadeEscolhida: 3
+  intervaloBaseSpawn: 1
   multiplicadores:
   - dificuldade: 0
     multiplicadorVida: 1
     multiplicadorVelocidade: 1
     multiplicadorQuantidade: 1
-    aceleracaoPorOnda: 0.15
+    aceleracaoPorOnda: 0.5
   - dificuldade: 1
     multiplicadorVida: 1.3
     multiplicadorVelocidade: 1.1
     multiplicadorQuantidade: 1.2
-    aceleracaoPorOnda: 0.2
+    aceleracaoPorOnda: 0.7
   - dificuldade: 2
     multiplicadorVida: 1.6
     multiplicadorVelocidade: 1.2
@@ -41,10 +41,10 @@ MonoBehaviour:
     mobs:
     - nome: inimigo 1
       prefab: {fileID: 1505649066347205497, guid: 949ad54043a608d459492db7334a04bf, type: 3}
-      quantidade: 5
+      quantidade: 10
     - nome: inimigo 2
       prefab: {fileID: 1505649066347205497, guid: 44b4e58ba1dd33647bf16381458bcbd5, type: 3}
-      quantidade: 2
+      quantidade: 5
   - numero: 2
     mobs:
     - nome: inimigo 1
