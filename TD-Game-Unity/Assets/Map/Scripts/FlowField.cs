@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class FlowField : MonoBehaviour
     [SerializeField] private float tamanhoCelula = 0.5f;
     [SerializeField] private LayerMask obstaculoLayer;
     [SerializeField] private float margemObstaculo = 0.15f;
+    [SerializeField] private float intervaloRecalculoDinamico = 0.25f;
     [SerializeField] private bool mostrarGizmos = true;
 
     private static readonly Vector2Int[] Vizinhos = new Vector2Int[]
@@ -41,6 +43,7 @@ public class FlowField : MonoBehaviour
     {
         celulaObjetivo = MundoParaGrade(GameObject.Find("Objective").transform.position);
         Recalcular();
+        StartCoroutine(RecalcularPeriodicamente());
     }
 
     public void Recalcular()
@@ -48,6 +51,17 @@ public class FlowField : MonoBehaviour
         ConstruirGrade();
         CalcularCusto();
         CalcularDirecoes();
+    }
+
+    private IEnumerator RecalcularPeriodicamente()
+    {
+        WaitForSeconds espera = new WaitForSeconds(intervaloRecalculoDinamico);
+
+        while (true)
+        {
+            yield return espera;
+            Recalcular();
+        }
     }
 
     private void ConstruirGrade()
@@ -142,10 +156,47 @@ public class FlowField : MonoBehaviour
     {
         Vector2Int indice = MundoParaGrade(posicaoMundo);
 
-        if (!DentroDaGrade(indice) || grade[indice.x, indice.y].obstaculo)
+        if (!grade[indice.x, indice.y].obstaculo)
+            return grade[indice.x, indice.y].direcao;
+
+        Vector2Int? celulaLivre = EncontrarCelulaLivreMaisProxima(indice);
+
+        if (celulaLivre == null)
             return Vector2.zero;
 
-        return grade[indice.x, indice.y].direcao;
+        Vector2 posicaoCelulaLivre = GradeParaMundo(celulaLivre.Value);
+        return (posicaoCelulaLivre - (Vector2)posicaoMundo).normalized;
+    }
+
+    private Vector2Int? EncontrarCelulaLivreMaisProxima(Vector2Int origem)
+    {
+        for (int raio = 1; raio <= 5; raio++)
+        {
+            for (int dx = -raio; dx <= raio; dx++)
+            {
+                for (int dy = -raio; dy <= raio; dy++)
+                {
+                    if (Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)) != raio)
+                        continue;
+
+                    Vector2Int candidato = origem + new Vector2Int(dx, dy);
+
+                    if (!DentroDaGrade(candidato) || grade[candidato.x, candidato.y].obstaculo)
+                        continue;
+
+                    return candidato;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public Vector3 ClampAoMapa(Vector3 posicaoMundo)
+    {
+        float x = Mathf.Clamp(posicaoMundo.x, limitesDoMapa.min.x, limitesDoMapa.max.x);
+        float y = Mathf.Clamp(posicaoMundo.y, limitesDoMapa.min.y, limitesDoMapa.max.y);
+        return new Vector3(x, y, posicaoMundo.z);
     }
 
     private bool DentroDaGrade(Vector2Int indice)

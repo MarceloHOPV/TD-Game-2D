@@ -65,7 +65,8 @@ public class Enemy_01 : Entity
         }
 
         direcaoAtual = Vector3.RotateTowards(direcaoAtual, direcaoAlvo, velocidadeDeGiro * Mathf.Deg2Rad * Time.deltaTime, 0f);
-        transform.position += (Vector3)(direcaoAtual.normalized * velocidade * Time.deltaTime);
+        Vector3 novaPosicao = transform.position + (Vector3)(direcaoAtual.normalized * velocidade * Time.deltaTime);
+        transform.position = FlowField.Instance.ClampAoMapa(novaPosicao);
 
         if (distanciaAoObjetivo <= distanciaParaAtingirObjetivo)
         {

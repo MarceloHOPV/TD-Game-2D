@@ -107,12 +107,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db7c095cbb83c05419e3de6bec9fea63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_01
-  vidaMaxima: 200
-  velocidade: 2
+  vidaMaxima: 220
+  velocidade: 1.8
   dano: 8
   vidaAtual: 0
-  pathContainer: {fileID: 0}
   recompensa: 12
+  distanciaParaAtingirObjetivo: 0.3
+  desvioMaximo: 20
+  raioConvergencia: 2
+  velocidadeDeGiro: 240
 --- !u!58 &-9201069371494996409
 CircleCollider2D:
   m_ObjectHideFlags: 0
