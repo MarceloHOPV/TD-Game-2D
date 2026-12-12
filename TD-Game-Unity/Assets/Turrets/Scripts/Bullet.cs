@@ -4,16 +4,37 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private float dano = 1f;
     [SerializeField] private float velocidade = 10f;
+    [SerializeField] private float tempoDeVida = 3f;
 
     private Transform alvo;
+    private Vector2 direcaoFixa;
+    private bool usaDirecaoFixa;
+
+    void Start()
+    {
+        Destroy(gameObject, tempoDeVida);
+    }
 
     public void DefinirAlvo(Transform alvoBala)
     {
         alvo = alvoBala;
+        usaDirecaoFixa = false;
+    }
+
+    public void DefinirDirecao(Vector2 direcao)
+    {
+        direcaoFixa = direcao.normalized;
+        usaDirecaoFixa = true;
     }
 
     void Update()
     {
+        if (usaDirecaoFixa)
+        {
+            transform.position += (Vector3)(direcaoFixa * velocidade * Time.deltaTime);
+            return;
+        }
+
         if (alvo == null)
         {
             Destroy(gameObject);
